@@ -13421,6 +13421,142 @@ dungeonList['Max Lair'] = new Dungeon('Max Lair',
     ],
     2500000, 46);
 
+//Lental Dungeons
+
+dungeonList['Florio Island Illumina Spot'] = new Dungeon('Florio Island Illumina Spot',
+    ['Eevee', 'Sylveon', 'Comfey', 'Combee', 'Hoothoot', 'Pikachu', 'Emolga'],
+    {
+        common: [
+            {loot: 'Pecha'},
+            {loot: 'Leppa'},
+            {loot: 'Oran'},
+            {loot: 'Sitrus'},
+            {loot: 'Persim'},
+        ],
+        rare: [
+            {loot: 'Green Shard'},
+            {loot: 'Lime Shard'},
+        ],
+        epic: [{loot: 'Meadow Plate'}],
+        legendary: [
+            {loot: 'Fluffruit'},
+            {loot: 'Shaymin (Land)', requirement: new ObtainedPokemonRequirement('Shaymin (Land)')},
+        ],
+        mythic: [{loot: 'Illumina_Orb'}],
+    },
+    100,
+    [new DungeonBossPokemon('Illumina Meganium', 100, 40)],
+    100, 56
+);
+dungeonList['Belusylva Island Illumina Spot'] = new Dungeon('Belusylva Island Illumina Spot',
+    ['Magikarp', 'Lotad', 'Bulbasaur', 'Ninetales', 'Serperior', 'Trevenant', 'Espeon', 'Kecleon'],
+    {
+        common: [
+            {loot: 'Cheri'},
+            {loot: 'Chesto'},
+            {loot: 'Rawst'},
+            {loot: 'Aspear'},
+            {loot: 'Razz'},
+        ],
+        rare: [
+            {loot: 'White Shard'},
+            {loot: 'Pink Shard'},
+        ],
+        epic: [{loot: 'Splash Plate'}],
+        legendary: [{loot: 'Fluffruit'}],
+        mythic: [{loot: 'Illumina_Orb'}],
+    },
+    100,
+    [new DungeonBossPokemon('Illumina Milotic', 100, 40)],
+    100, 58
+);
+dungeonList['Maricopia Islands Illumina Spot'] = new Dungeon('Maricopia Islands Illumina Spot',
+    ['Wailmer', 'Finneon', 'Luvdisc', 'Wailord'],
+    {
+        common: [
+            {loot: 'Wishiwashi (Solo)', weight: 5},
+            {loot: 'Luvdisc', weight: 1},
+            {loot: 'Finneon', weight: 1},
+        ],
+        rare: [
+            {loot: 'Blue Shard'},
+            {loot: 'Cyan Shard'},
+        ],
+        epic: [{loot: 'Splash Plate'}],
+        legendary: [{loot: 'Fluffruit'}],
+        mythic: [{loot: 'Illumina_Orb'}],
+    },
+    100,
+    [new DungeonBossPokemon('Illumina Wishiwashi', 100, 40)],
+    100, 60
+);
+dungeonList['Voluca Island Illumina Spot'] = new Dungeon('Voluca Island Illumina Spot',
+    ['Monferno', 'Talonflame', 'Archeops'],
+    {
+        common: [
+            {loot: 'Bluk'},
+            {loot: 'Nanab'},
+            {loot: 'Wepear'},
+        ],
+        rare: [
+            {loot: 'Red Shard'},
+            {loot: 'Crimson Shard'},
+        ],
+        epic: [
+            {loot: 'Insect Plate'},
+            {loot: 'Flame Plate'},
+        ],
+        legendary: [{loot: 'Fluffruit'}],
+        mythic: [{loot: 'Illumina_Orb'}],
+    },
+    100,
+    [new DungeonBossPokemon('Illumina Volcarona', 100, 40)],
+    100, 62
+);
+dungeonList['Durice Island Illumina Spot'] = new Dungeon('Durice Island Illumina Spot',
+    ['Noibat', 'Carbink', 'Sableye', 'Joltik', 'Crobat'],
+    {
+        common: [
+            {loot: 'Pinap'},
+            {loot: 'Figy'},
+            {loot: 'Wiki'},
+        ],
+        rare: [
+            {loot: 'Grey Shard'},
+            {loot: 'Brown Shard'},
+        ],
+        epic: [
+            {loot: 'Iron Plate'},
+            {loot: 'Stone Plate'},
+        ],
+        legendary: [{loot: 'Fluffruit'}],
+        mythic: [{loot: 'Illumina_Orb'}],
+    },
+    100,
+    [new DungeonBossPokemon('Illumina Steelix', 100, 40)],
+    100, 64
+);
+dungeonList['Aurus Island Illumina Spot'] = new Dungeon('Aurus Island Illumina Spot',
+    ['Sigilyph', 'Woobat', 'Eldegoss', 'Chandelure', 'Houndoom', 'Absol', 'Noivern', 'Natu', 'Golurk'],
+    {
+        common: [
+            {loot: 'Mago'},
+            {loot: 'Aguav'},
+            {loot: 'Iapapa'},
+        ],
+        rare: [
+            {loot: 'Rose Shard'},
+            {loot: 'Black Shard'},
+        ],
+        epic: [{loot: 'Pixie Plate'}],
+        legendary: [{loot: 'Fluffruit'}],
+        mythic: [{loot: 'Illumina_Orb'}],
+    },
+    100,
+    [new DungeonBossPokemon('Illumina Xerneas', 100, 40)],
+    100, 65
+);
+
 //Hisui Dungeons
 
 dungeonList['Floaro Gardens'] = new Dungeon('Floaro Gardens',

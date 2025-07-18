@@ -240,6 +240,7 @@ class AchievementHandler {
         categories.push(new AchievementCategory(GameConstants.ExtraAchievementCategories[GameConstants.ExtraAchievementCategories.sevii], 50, () => SubRegions.isSubRegionUnlocked(GameConstants.Region.kanto, GameConstants.KantoSubRegions.Sevii123)));
         categories.push(new AchievementCategory(GameConstants.ExtraAchievementCategories[GameConstants.ExtraAchievementCategories.orre], 75, () => SubRegions.isSubRegionUnlocked(GameConstants.Region.hoenn, GameConstants.HoennSubRegions.Orre)));
         categories.push(new AchievementCategory(GameConstants.ExtraAchievementCategories[GameConstants.ExtraAchievementCategories.magikarpJump], 25, () => SubRegions.isSubRegionUnlocked(GameConstants.Region.alola, GameConstants.AlolaSubRegions.MagikarpJump)));
+        categories.push(new AchievementCategory(GameConstants.ExtraAchievementCategories[GameConstants.ExtraAchievementCategories.lental], 25, () => SubRegions.isSubRegionUnlocked(GameConstants.Region.galar, GameConstants.GalarSubRegions.Lental)));
 
         AchievementHandler._achievementCategories = categories;
         return categories;
@@ -553,6 +554,9 @@ class AchievementHandler {
                 if (region == GameConstants.Region.alola && route.subRegion == GameConstants.AlolaSubRegions.MagikarpJump) {
                     category = GameConstants.ExtraAchievementCategories.magikarpJump;
                 }
+                if (region == GameConstants.Region.galar && route.subRegion == GameConstants.GalarSubRegions.Lental) {
+                    category = GameConstants.ExtraAchievementCategories.lental;
+                }
                 const routeName = Routes.getName(route.number, region, true);
                 AchievementHandler.addAchievement(`${route.routeName} Traveler`, `Defeat 100 Pokémon on ${routeName}.`, new RouteKillRequirement(GameConstants.ACHIEVEMENT_DEFEAT_ROUTE_VALUES[0], region, route.number), 1, category);
                 AchievementHandler.addAchievement(`${route.routeName} Explorer`, `Defeat 1,000 Pokémon on ${routeName}.`, new RouteKillRequirement(GameConstants.ACHIEVEMENT_DEFEAT_ROUTE_VALUES[1], region, route.number), 2, category);
@@ -577,6 +581,9 @@ class AchievementHandler {
                 }
                 if (region == GameConstants.Region.alola && TownList[dungeon].subRegion == GameConstants.AlolaSubRegions.MagikarpJump) {
                     category = GameConstants.ExtraAchievementCategories.magikarpJump;
+                }
+                if (region == GameConstants.Region.galar && TownList[dungeon].subRegion == GameConstants.GalarSubRegions.Lental) {
+                    category = GameConstants.ExtraAchievementCategories.lental;
                 }
                 AchievementHandler.addAchievement(`${dungeon} Explorer`, `Clear ${dungeon} 10 times.`, new ClearDungeonRequirement(GameConstants.ACHIEVEMENT_DEFEAT_DUNGEON_VALUES[0], GameConstants.getDungeonIndex(dungeon)), 0.8, category);
                 AchievementHandler.addAchievement(`${dungeon} Expert`, `Clear ${dungeon} 100 times.`, new ClearDungeonRequirement(GameConstants.ACHIEVEMENT_DEFEAT_DUNGEON_VALUES[1], GameConstants.getDungeonIndex(dungeon)), 1.2, category);
@@ -637,6 +644,18 @@ class AchievementHandler {
         AchievementHandler.addAchievement('Twenty Thousands Karps Under the Seas', 'Catch all unique Shiny Magikarp forms.', new CaughtUniquePokemonByFilterRequirement(karpDexFilter, 'Catch all unique Shiny Magikarp forms.', karpAmount, true), 1.5, GameConstants.ExtraAchievementCategories.magikarpJump);
 
         addGymAchievements(GameConstants.RegionGyms[GameConstants.Region.final + 2], GameConstants.ExtraAchievementCategories.orre, 'Orre');
+
+        addGymAchievements(GameConstants.RegionGyms[GameConstants.Region.final + 3], GameConstants.ExtraAchievementCategories.lental, 'Lental');
+        const illuminaDexFilter = (p: PartyPokemon) => p.name.startsWith('Illumina ');
+        const illuminaAmount = pokemonList.reduce((count, p) => count + +(p.name.startsWith('Illumina ')), 0); // I doubt more will be added in the future, but just in case
+        AchievementHandler.addAchievement('They Glow Now? They Glow Now!', 'Catch all unique Illumina Pokémon.', new CaughtUniquePokemonByFilterRequirement(illuminaDexFilter, 'Catch all unique Illumina Pokémon.', illuminaAmount), 1, GameConstants.ExtraAchievementCategories.lental);
+        AchievementHandler.addAchievement('Radiant Radiance', 'Catch all unique Shiny Illumina Pokémon.', new CaughtUniquePokemonByFilterRequirement(illuminaDexFilter, 'Catch all unique Shiny Illumina Pokémon.', illuminaAmount, true), 1.5, GameConstants.ExtraAchievementCategories.lental);
+        // AchievementHandler.addAchievement('Put all your eggs in one basket', 'Have the 4 roamers native to Pokémon Island roaming.', new MultiRequirement([
+        //         new StatisticRequirement(['pokemonHatched', 144], 1000), // Articuno
+        //         new StatisticRequirement(['pokemonHatched', 145], 1000), // Zapdos
+        //         new StatisticRequirement(['pokemonHatched', 146], 1000), // Moltres
+        //         new QuestLineCompletedRequirement('Pokémon Snap 64'), // Mew
+        //     ]), 0.5, GameConstants.ExtraAchievementCategories.lental); // not sure if this is even a good achievement, but I can't think of many for Snap
 
         // Secret achievements
         AchievementHandler.addSecretAchievement(
