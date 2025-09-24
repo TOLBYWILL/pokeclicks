@@ -102,6 +102,8 @@ export type TmpPurifyChamberType = any;
 export type TmpWeatherAppType = any;
 export type TmpZMovesType = any;
 export type TmpHeldItemType = any;
+export type TmpGoalTrackerType = any;
+export type TmpEvolutionStoneType = any;
 
 export type TmpGameType = {
     gameState: GameConstants.GameState;
@@ -138,6 +140,7 @@ export type TmpGameType = {
     purifyChamber: TmpPurifyChamberType;
     weatherApp: TmpWeatherAppType;
     zMoves: TmpZMovesType;
+    goalTracker: TmpGoalTrackerType;
 
     // functions
     load: () => void;
@@ -228,6 +231,8 @@ export type TmpDungeonRunnerType = {
 
 export type TmpGymType = {
     town: string;
+    parent?: TmpTownType;
+    leaderName: string;
 };
 
 export type TmpGymRunnerType = {
@@ -371,4 +376,22 @@ export type TmpTemporaryBattleType = {
 
 export type TmpTownType = {
     name: string;
+    region: GameConstants.Region;
+    subRegion: GameConstants.SubRegions;
+};
+
+export type TmpGymListType = {
+    [townName: string]: TmpGymType;
+};
+
+export type TmpDungeonListType = {
+    [dungeonName: string]: TmpDungeonType
+};
+
+export type TmpDungeonType = {
+    name: string;
+};
+
+export type TmpTownListType = {
+    [name: string]: TmpTownType;
 };

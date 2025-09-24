@@ -188,6 +188,7 @@ Settings.add(new Setting<string>('gameDisplayStyle', 'Game display style',
     ],
     'standard3'));
 Settings.add(new BooleanSetting('showMuteButton', 'Show mute/unmute button', true));
+Settings.add(new BooleanSetting('showGoalTrackerModule', 'Show Goal Tracker module on main screen', true));
 
 // CSS variable settings
 Settings.add(new CssVariableSetting('locked', 'Locked Location', [], '#000000'));
@@ -373,6 +374,7 @@ Settings.add(new Setting<string>('breedingDisplayTextSetting', 'Display Value',
         new SettingOption('Pokémon ID #', 'dexId'),
         new SettingOption('Vitamins used', 'vitamins'),
         new SettingOption('EVs', 'evs'),
+        new SettingOption('EV Bonus', 'evBonus'),
     ],
     'attack'));
 Settings.add(new Setting<Region>('breedingRegionalAttackDebuffSetting', 'Regional Debuff',
